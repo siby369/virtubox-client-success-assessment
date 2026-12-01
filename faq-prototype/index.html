@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VirtuKiosk Store Quick Help &amp; FAQ | VirtuBox Client Success</title>
+  <meta name="description" content="Official fast-action troubleshooting guide for VirtuKiosk restaurant staff: thermal paper jams, UPI/card timeouts, out-of-stock toggles, POS/KDS sync checks, and peak-hour fallback steps." />
+  <link rel="canonical" href="https://siby369.github.io/virtubox-client-success-assessment/faq-prototype/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I mark a sold-out dish out of stock on VirtuKiosk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the VirtuBox Central Dashboard on your phone or POS browser, select Inventory / Menu Availability, toggle the dish status to Out of Stock, and tap Save. Kiosks refresh automatically within 30 seconds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should staff do if a diner's UPI payment times out during rush hour?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ask the guest not to retry immediately if money was debited. Check the POS/KDS order queue for the token; if no ticket appeared within 30 seconds, complete the order at the manual counter and log the guest's UPI Reference ID for automatic bank/merchant reconciliation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I clear a jammed thermal receipt printer on the kiosk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unlock the lower printer hatch with the outlet key, press the release latch, pull out any torn paper, drop a fresh 80mm thermal roll feeding from the bottom, and close the cover firmly until it clicks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the immediate peak-hour fallback if a kiosk stops accepting orders?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Place the 'Please Order at Counter' tent card on the unit, open an extra manual POS lane, take one clear photo of the kiosk screen, and run one safe reboot before escalating as a P1 Priority ticket."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --teal: #0e7490;
+      --coral: #e05a2b;
+      --amber: #d97706;
+      --green: #15803d;
+      --slate: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #163b5c 100%);
+      color: #ffffff;
+      padding: 28px 18px 34px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+    .search-wrap {
+      position: relative;
+      max-width: 640px;
+    }
+    #faqSearch {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.28);
+    }
+    #faqSearch:focus {
+      border-color: #38bdf8;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    main {
+      padding: 22px 0 48px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--slate);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .result-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04);
+    }
+    .faq-item.hidden {
+      display: none;
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .faq-trigger:hover {
+      background: #f1f5f9;
+    }
+    .faq-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .sev-red { background: #fee2e2; color: #b91c1c; }
+    .sev-amber { background: #fef3c7; color: #b45309; }
+    .sev-green { background: #dcfce7; color: #166534; }
+    .faq-q {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .chevron {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--teal);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .chevron {
+      transform: rotate(180deg);
+    }
+    .faq-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .faq-item.open .faq-body {
+      display: block;
+    }
+    .faq-body ol {
+      margin: 12px 0;
+      padding-left: 20px;
+    }
+    .faq-body li {
+      margin-bottom: 6px;
+    }
+    .fallback-note {
+      background: #fff7ed;
+      border-left: 4px solid var(--coral);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin: 10px 0 12px;
+    }
+    .helpful-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .helpful-btns button {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .helpful-btns button.voted {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+    .empty-state {
+      display: none;
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .empty-state.visible {
+      display: block;
+    }
+    .priority-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--coral);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ticket-box {
+      display: none;
+      margin-top: 14px;
+      text-align: left;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+    }
+    .ticket-box.visible {
+      display: block;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="brand-tag">VirtuBox Client Success &middot; Store Shift Guide</span>
+      <h1>VirtuKiosk Quick Help &amp; Troubleshooting FAQ</h1>
+      <p class="subtitle">Mobile-first floor guide for outlet managers and cashiers. Type a symptom (e.g., <em>UPI, paper, frozen, stock, restart</em>) for an instant 30-second fix.</p>
+      <div class="search-wrap">
+        <input id="faqSearch" type="search" placeholder="Search kiosk issue (e.g. receipt paper, UPI failed, freeze)..." aria-label="Search FAQ entries" />
+        <button id="clearSearch" class="clear-btn" type="button">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="chips" role="tablist" aria-label="Filter by category">
+        <button class="chip active" data-cat="all" type="button">All (8)</button>
+        <button class="chip" data-cat="emergency" type="button">Peak Emergency</button>
+        <button class="chip" data-cat="payments" type="button">Payments</button>
+        <button class="chip" data-cat="hardware" type="button">Hardware</button>
+        <button class="chip" data-cat="menu" type="button">Menu &amp; POS</button>
+      </div>
+      <div id="resultCount" class="result-count">Showing 8 of 8 guides</div>
+    </div>
+
+    <section id="faqList" class="faq-list" aria-live="polite">
+      <article class="faq-item" data-cat="emergency" data-keywords="stop accepting orders outage rush peak down multiple kiosks">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-red">Red &middot; P1 Peak</span>
+            <span class="faq-q">1. Kiosks stopped accepting orders during lunch/dinner rush</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Place the laminated <strong>"Please Order at Counter"</strong> standee in front of the affected kiosk immediately.</li>
+            <li>Open your backup manual POS billing lane so queued guests do not walk away.</li>
+            <li>Check if the main store billing POS and Wi-Fi router still have internet access.</li>
+            <li>Take one clear smartphone photo of the kiosk screen and perform <strong>one safe reboot</strong> (hold power/restart for 5 seconds).</li>
+          </ol>
+          <div class="fallback-note"><strong>Escalate if unresolved in 2 minutes:</strong> Send the photo + Outlet Name + Device ID to the VirtuBox Priority WhatsApp/Hotline for P1 triage.</div>
+          <div class="helpful-row">
+            <span>Category: Peak Emergency &middot; Est. time: 2 min</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>14</span>)</button><button type="button" data-vote="no">No (<span>0</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="payments" data-keywords="upi qr timeout payment failed debited money deducted card">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-amber">Amber &middot; Payments</span>
+            <span class="faq-q">2. Customer paid via UPI/Card but no order token printed</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li><strong>Stop the guest from paying twice</strong> before checking the kitchen queue.</li>
+            <li>Check the Kitchen Display System (KDS) / main POS for the guest's order amount and timestamp.</li>
+            <li>If the order reached KDS, manually hand-write or reprint the token from the main POS.</li>
+            <li>If no order arrived after 30 seconds, complete the meal at the counter and photograph the guest's <strong>12-digit UPI UTR / Transaction ID</strong> for settlement verification.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Payments &middot; Est. time: 60 sec</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>21</span>)</button><button type="button" data-vote="no">No (<span>1</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="hardware" data-keywords="thermal receipt paper jam roll empty printer not printing">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-green">Green &middot; Self-Fix</span>
+            <span class="faq-q">3. Thermal receipt printer is jammed or out of paper</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Unlock the front printer service door using the silver outlet key kept in the cash drawer.</li>
+            <li>Press the green/blue latch to open the paper bay and remove any crumpled receipt strip.</li>
+            <li>Drop in a fresh <strong>80mm thermal roll</strong> with the paper feeding upward from the bottom of the roll.</li>
+            <li>Pull 2 inches of paper past the cutter blade and snap the cover closed until both sides click.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Hardware &middot; Est. time: 45 sec</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>32</span>)</button><button type="button" data-vote="no">No (<span>0</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="menu" data-keywords="out of stock sold out unavailable hide item menu dashboard">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-green">Green &middot; Self-Fix</span>
+            <span class="faq-q">4. How to mark an item Out of Stock immediately</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Open the <strong>VirtuBox Central Dashboard</strong> bookmark on the manager tablet or POS PC.</li>
+            <li>Tap <strong>Inventory &rarr; Outlet Menu</strong> and search the dish name (e.g., Paneer Wrap).</li>
+            <li>Switch the availability toggle from <strong>In Stock</strong> to <strong>Out of Stock</strong> and tap <strong>Save</strong>.</li>
+            <li>Walk past the kiosk after 30 seconds to confirm the item shows grayed-out or hidden.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Menu &amp; POS &middot; Est. time: 30 sec</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>19</span>)</button><button type="button" data-vote="no">No (<span>0</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="hardware" data-keywords="frozen touch screen unresponsive android kiosk mode restart reboot">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-amber">Amber &middot; Hardware</span>
+            <span class="faq-q">5. Kiosk touch screen is frozen or stuck on a loading spinner</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Wait 10 seconds to ensure a guest payment screen is not mid-confirmation.</li>
+            <li>Turn the kiosk power toggle off at the rear/UPS switch, wait <strong>15 full seconds</strong>, and switch it back on.</li>
+            <li>VirtuKiosk boots automatically back into locked full-screen Android Kiosk Mode within ~60 seconds.</li>
+            <li>Place a quick ₹1 test item in cart (do not pay) to confirm smooth screen response before removing the counter sign.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Hardware &middot; Est. time: 90 sec</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>16</span>)</button><button type="button" data-vote="no">No (<span>1</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="menu" data-keywords="kds kitchen display pos sync delay order not showing">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-red">Red &middot; Sync</span>
+            <span class="faq-q">6. Paid kiosk orders are not appearing on the Kitchen Display (KDS)</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Check the top-right status indicator on the POS terminal to confirm the POS billing software is open and online.</li>
+            <li>Verify the outlet's wired Ethernet cable or 4G backup router LEDs are solid green.</li>
+            <li>Divert new guests to the manual POS counter if two consecutive orders fail to sync to the kitchen.</li>
+            <li>Share the last printed token number and POS screenshot with VirtuBox Support to inspect the POS/KDS bridge service.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Menu &amp; POS &middot; Est. time: 2 min</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>11</span>)</button><button type="button" data-vote="no">No (<span>0</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="payments" data-keywords="wifi internet offline network 4g failover router">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-amber">Amber &middot; Network</span>
+            <span class="faq-q">7. Kiosk shows "Network Unavailable" or cannot load payment QR</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Confirm whether the store's primary broadband router is powered and showing an active WAN/Internet light.</li>
+            <li>Check that the backup 4G failover SIM router is switched on and connected to the kiosk switch.</li>
+            <li>Do not connect the kiosk to public guest Wi-Fi; keep it on the dedicated store POS VLAN.</li>
+            <li>Reboot the router once if all store devices are offline; otherwise escalate to VirtuBox Support.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Payments &middot; Est. time: 2 min</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>9</span>)</button><button type="button" data-vote="no">No (<span>0</span>)</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" data-cat="menu" data-keywords="customization confusing modifier price change combo preset">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-title-group">
+            <span class="badge sev-green">Green &middot; Menu UX</span>
+            <span class="faq-q">8. How to simplify confusing dish customizations or prices</span>
+          </span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <div class="faq-body">
+          <ol>
+            <li>Note which specific item or modifier guests ask staff about most frequently during rush hour.</li>
+            <li>In the Central Dashboard, keep mandatory modifier steps to 3 or fewer and set a clear default ("Regular / No Changes").</li>
+            <li>Use plain customer-facing labels (e.g., "Extra Cheese (+₹30)") rather than internal kitchen codes.</li>
+            <li>Ping your VirtuBox Client Success Manager if you want top modifiers converted into 1-tap preset combos.</li>
+          </ol>
+          <div class="helpful-row">
+            <span>Category: Menu &amp; POS &middot; Est. time: 3 min</span>
+            <div class="helpful-btns">Was this helpful? <button type="button" data-vote="yes">Yes (<span>12</span>)</button><button type="button" data-vote="no">No (<span>0</span>)</button></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="emptyState" class="empty-state">
+      <h2 style="margin-top:0;color:var(--navy);">No matching quick-fix guide found</h2>
+      <p style="margin:6px 0 0;color:var(--muted);">Switch guests to the manual POS counter first if this is blocking peak orders, then raise a pre-filled priority ticket below.</p>
+      <button id="buildTicketBtn" class="priority-btn" type="button">Generate Pre-Filled Priority Support Ticket</button>
+      <pre id="ticketBox" class="ticket-box"></pre>
+    </section>
+  </main>
+
+  <footer>
+    VirtuKiosk Store Quick Help Prototype &middot; Built by Siby R for VirtuBox Client Success Assessment (Q8 Live JS Demo)
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("faqSearch");
+      const clearBtn = document.getElementById("clearSearch");
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      const items = Array.from(document.querySelectorAll(".faq-item"));
+      const resultCount = document.getElementById("resultCount");
+      const emptyState = document.getElementById("emptyState");
+      const buildTicketBtn = document.getElementById("buildTicketBtn");
+      const ticketBox = document.getElementById("ticketBox");
+
+      let activeCategory = "all";
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearBtn.style.display = query ? "inline-block" : "none";
+        let visible = 0;
+
+        items.forEach((item) => {
+          const catMatch = activeCategory === "all" || item.dataset.cat === activeCategory;
+          const textBlob = (item.textContent + " " + (item.dataset.keywords || "")).toLowerCase();
+          const queryMatch = !query || query.split(/\s+/).every((word) => textBlob.includes(word));
+          const show = catMatch && queryMatch;
+
+          item.classList.toggle("hidden", !show);
+          if (show && query) item.classList.add("open");
+          if (show) visible += 1;
+        });
+
+        resultCount.textContent = `Showing ${visible} of ${items.length} guides`;
+        emptyState.classList.toggle("visible", visible === 0);
+        if (visible > 0) ticketBox.classList.remove("visible");
+      }
+
+      items.forEach((item) => {
+        const trigger = item.querySelector(".faq-trigger");
+        trigger.addEventListener("click", () => {
+          const isOpen = item.classList.toggle("open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        item.querySelectorAll(".helpful-btns button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.classList.contains("voted")) return;
+            const span = btn.querySelector("span");
+            span.textContent = String(Number(span.textContent) + 1);
+            btn.classList.add("voted");
+          });
+        });
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeCategory = chip.dataset.cat;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        applyFilters();
+        searchInput.focus();
+      });
+
+      buildTicketBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim() || "Unspecified kiosk issue";
+        const stamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+        ticketBox.textContent =
+          `[PRIORITY TICKET DRAFT - COPY TO WHATSAPP / PORTAL]\n` +
+          `Subject: Outlet Kiosk Issue — "${q}"\n` +
+          `Reported At: ${stamp} IST\n` +
+          `Category Filter: ${activeCategory.toUpperCase()}\n` +
+          `Immediate Fallback Active: [Yes / No - POS Counter Open]\n` +
+          `Outlet Name & Device ID: <Enter Outlet + Kiosk ID>\n` +
+          `Attached Photo: <Attach screen photo>`;
+        ticketBox.classList.add("visible");
+      });
+    })();
+  </script>
+</body>
+</html>
